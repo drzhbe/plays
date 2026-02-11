@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Playwright Timeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main>
+      <header>
+        <p class="kicker">Drama Across Centuries</p>
+        <h1>The Playwright Timeline</h1>
+        <p>
+          From Sophocles to Phoebe Waller-Bridge: playwright careers, major plays,
+          personal milestones, and world-shaping events.
+        </p>
+      </header>
+
+      <section class="controls">
+        <label for="scaleRange">Timeline density</label>
+        <input id="scaleRange" type="range" min="3" max="10" value="6" />
+        <button id="todayBtn" type="button">Jump to 1900+</button>
+      </section>
+
+      <details class="filters-dropdown">
+        <summary>Filters and Selection</summary>
+        <section class="filters">
+          <label class="checkbox">
+            <input id="top100Toggle" type="checkbox" />
+            Top 100 plays mode
+          </label>
+          <label class="checkbox">
+            <input id="showPlaysToggle" type="checkbox" checked />
+            Plays
+          </label>
+          <label class="checkbox">
+            <input id="showGlobalToggle" type="checkbox" checked />
+            Global events
+          </label>
+          <label class="checkbox">
+            <input id="showLifeToggle" type="checkbox" checked />
+            Life events
+          </label>
+          <label for="eraFilter">Era</label>
+          <select id="eraFilter">
+            <option value="all">All eras</option>
+          </select>
+          <label for="regionFilter">Region</label>
+          <select id="regionFilter">
+            <option value="all">All regions</option>
+          </select>
+          <label for="styleFilter">Style</label>
+          <select id="styleFilter">
+            <option value="all">All styles</option>
+          </select>
+        </section>
+      </details>
+
+      <div class="workspace">
+        <section id="timeline" class="timeline" aria-label="Playwright timeline">
+          <div class="axis-shell">
+            <div class="axis-window">
+              <div class="axis" id="axis"></div>
+            </div>
+          </div>
+          <div id="timelineScroll" class="timeline-scroll">
+            <div class="lane" id="eventsLane">
+              <h2>Plays and Events</h2>
+              <div class="lane-content" id="eventsContent"></div>
+            </div>
+            <div class="lane" id="authorsLane">
+              <h2>Playwright Lifespans</h2>
+              <div class="lane-content" id="authorsContent"></div>
+            </div>
+          </div>
+        </section>
+        <aside class="right-panel">
+          <div class="picker-head">
+            <strong>Playwrights</strong>
+            <div>
+              <button id="selectAllAuthors" type="button">All</button>
+              <button id="clearAuthors" type="button">None</button>
+            </div>
+          </div>
+          <div id="authorList" class="author-list"></div>
+        </aside>
+      </div>
+    </main>
+
+    <dialog id="detailsModal">
+      <article>
+        <button id="closeModal" type="button" class="close" aria-label="Close">×</button>
+        <div id="modalBody"></div>
+      </article>
+    </dialog>
+
+    <dialog id="eventModal">
+      <article>
+        <button id="closeEventModal" type="button" class="close" aria-label="Close">×</button>
+        <div id="eventModalBody"></div>
+      </article>
+    </dialog>
+
+    <div id="hoverCard" class="hover-card" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
